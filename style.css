@@ -1,0 +1,414 @@
+/* ITERATION 04: SILICA NEXUS */
+/* THEME: Monolithic, Corporate Dystopian, High-End Cyberpunk */
+/* PALETTE: Vantablack (#000), Ghost White (#F8F9FA), Electric Indigo (#6610F2) */
+
+:root {
+    --bg-color: #000000;
+    --text-primary: #F8F9FA;
+    --text-muted: #6C757D;
+    --accent-color: #6610F2;
+    --accent-hover: #8540F5;
+    --card-bg: #0A0A0C;
+    --border-color: #1A1A24;
+    --font-main: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+}
+
+/* Boot Screen */
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease-out;
+}
+
+.terminal-text {
+    font-family: monospace;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    white-space: pre-wrap;
+    text-align: left;
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Floating Hub Navigation */
+#nexus-hub {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 12, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 10px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(102, 16, 242, 0.2);
+}
+
+#nexus-hub.collapsed {
+    width: 120px;
+    cursor: pointer;
+}
+
+#nexus-hub.expanded {
+    width: 500px;
+    border-color: var(--accent-color);
+}
+
+.hub-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 40px;
+    background: var(--accent-color);
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: background 0.3s ease;
+}
+
+#nexus-hub.expanded .hub-toggle {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    cursor: pointer;
+}
+
+.hub-links {
+    display: flex;
+    gap: 20px;
+    padding-left: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+#nexus-hub.expanded .hub-links {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.hub-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.hub-links a:hover {
+    color: var(--accent-color);
+}
+
+/* Universal Section Layout */
+.section-container {
+    min-height: 100vh;
+    padding: 100px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0; /* For scroll reveal */
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.line-break {
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    max-width: 600px;
+    font-size: 1.1rem;
+}
+
+/* 00_CORE / Hero */
+#hero {
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #11032b 0%, #000000 60%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.glitch-title {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px var(--accent-color);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.data-readout {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--accent-color);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(102, 16, 242, 0.5);
+}
+
+/* 01_IMPLANTS Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.grid-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.card-header h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.price {
+    font-family: monospace;
+    color: var(--accent-color);
+}
+
+.card-body {
+    flex-grow: 1;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.card-footer {
+    font-family: monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    background: #111;
+    padding: 5px 10px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+/* 02_DIRECTIVE Manifesto */
+.manifesto-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+}
+
+.manifesto-text p {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.manifesto-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.stat-block {
+    background: var(--card-bg);
+    border-left: 4px solid var(--accent-color);
+    padding: 20px;
+}
+
+.stat-block h4 {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* 03_CONNECT Form */
+.form-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 50px;
+    max-width: 800px;
+}
+
+.input-group {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-family: monospace;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    background-color: #000;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 15px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    resize: none;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-submit {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+#form-response {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(102, 16, 242, 0.1);
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    text-align: center;
+    font-family: monospace;
+}
+
+/* Footer */
+#nexus-footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border-color);
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+/* Responsive Overhaul */
+@media (max-width: 900px) {
+    .manifesto-content {
+        grid-template-columns: 1fr;
+    }
+    .glitch-title {
+        font-size: 3rem;
+    }
+    .data-readout {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #nexus-hub.expanded {
+        width: 90vw;
+    }
+}

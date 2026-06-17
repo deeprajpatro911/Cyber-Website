@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techfeast Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="boot-screen">
+        <div class="terminal-text" id="boot-text"></div>
+    </div>
+
+    <nav id="nexus-hub" class="collapsed">
+        <div class="hub-toggle" id="hub-toggle">
+            <span class="hub-icon">NEXUS</span>
+        </div>
+        <div class="hub-links">
+            <a href="#hero">00_CORE</a>
+            <a href="#augmentations">01_IMPLANTS</a>
+            <a href="#manifesto">02_DIRECTIVE</a>
+            <a href="#uplink">03_CONNECT</a>
+        </div>
+    </nav>
+
+    <header id="hero" class="section-container">
+        <div class="hero-content">
+            <h1 class="glitch-title">SILICA NEXUS</h1>
+            <p class="subtitle">Transcending Biological Limitations. Welcome to the New Flesh.</p>
+            <div class="data-readout">
+                <span>SYS_STATUS: OPTIMAL</span>
+                <span>NEURAL_LINK: SEVERED</span>
+                <span>AUTHORIZATION: PENDING</span>
+            </div>
+            <a href="#augmentations" class="btn-primary">INITIATE_OVERRIDE</a>
+        </div>
+    </header>
+
+    <section id="augmentations" class="section-container">
+        <div class="section-header">
+            <h2>01_COMMERCIAL IMPLANTS</h2>
+            <div class="line-break"></div>
+            <p>Proprietary biotechnology designed for the modern operative. All upgrades require localized anesthesia and a verified corporate cred-chip.</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="grid-card">
+                <div class="card-header">
+                    <h3>Ocular Grid v3</h3>
+                    <span class="price">45,000 CR</span>
+                </div>
+                <div class="card-body">
+                    <p>Replaces the biological retina with a high-fidelity synthetic mesh. Features include infrared filtering, real-time facial recognition targeting, and direct HUD-to-brain interfacing.</p>
+                </div>
+                <div class="card-footer">STATUS: IN STOCK</div>
+            </div>
+
+            <div class="grid-card">
+                <div class="card-header">
+                    <h3>Synaptic Accelerator</h3>
+                    <span class="price">120,000 CR</span>
+                </div>
+                <div class="card-body">
+                    <p>A neuro-chemical pump fused directly to the brain stem. Temporarily bypasses natural human reaction times, pushing perception into overdrive. Warning: May cause localized hemorrhaging.</p>
+                </div>
+                <div class="card-footer">STATUS: BACKORDERED</div>
+            </div>
+
+            <div class="grid-card">
+                <div class="card-header">
+                    <h3>Sub-Dermal Plating</h3>
+                    <span class="price">85,000 CR</span>
+                </div>
+                <div class="card-body">
+                    <p>Carbon-titanium weave injected beneath the epidermis. Protects against low-caliber ballistics and extreme thermal anomalies without compromising tactile sensation.</p>
+                </div>
+                <div class="card-footer">STATUS: IN STOCK</div>
+            </div>
+            
+            <div class="grid-card">
+                <div class="card-header">
+                    <h3>Vocal Synthesizer</h3>
+                    <span class="price">30,000 CR</span>
+                </div>
+                <div class="card-body">
+                    <p>Replaces vocal cords with a biometric modulation unit. Allows for perfect voice replication, subsonic communication, and sonic shockwave emission.</p>
+                </div>
+                <div class="card-footer">STATUS: IN STOCK</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="manifesto" class="section-container">
+        <div class="section-header">
+            <h2>02_CORPORATE DIRECTIVE</h2>
+            <div class="line-break"></div>
+        </div>
+        <div class="manifesto-content">
+            <div class="manifesto-text">
+                <p>Humanity is an outdated operating system. Flesh is weak, susceptible to disease, fatigue, and emotional volatility. At Silica Nexus, we view the human body not as a sacred temple, but as an unoptimized chassis.</p>
+                <p>Since 2026, we have pioneered the intersection of cold silicon and warm blood. Our monolithic architectures govern the neon-soaked skies, and our synthetic solutions pulse in the veins of millions.</p>
+                <p>We do not sell upgrades; we sell evolution. The future belongs to those willing to carve out their humanity and replace it with something permanent. Submit to the Nexus.</p>
+            </div>
+            <div class="manifesto-stats">
+                <div class="stat-block">
+                    <h4>SUCCESS RATE</h4>
+                    <span class="stat-number">99.8%</span>
+                </div>
+                <div class="stat-block">
+                    <h4>ACTIVE NODES</h4>
+                    <span class="stat-number">14.2M</span>
+                </div>
+                <div class="stat-block">
+                    <h4>RECALLS</h4>
+                    <span class="stat-number">0.0%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="uplink" class="section-container">
+         <div class="section-header">
+            <h2>03_SECURE UPLINK</h2>
+            <div class="line-break"></div>
+            <p>Establish a direct line to our surgical evaluation team. Encryption is enforced.</p>
+        </div>
+        <div class="form-container">
+            <form id="nexus-form">
+                <div class="input-group">
+                    <label for="id-code">CITIZEN_ID</label>
+                    <input type="text" id="id-code" placeholder="Enter 12-digit alphanumeric code" required>
+                </div>
+                <div class="input-group">
+                    <label for="implant-type">REQUESTED_UPGRADE</label>
+                    <select id="implant-type" required>
+                        <option value="ocular">Ocular Grid v3</option>
+                        <option value="synaptic">Synaptic Accelerator</option>
+                        <option value="plating">Sub-Dermal Plating</option>
+                        <option value="vocal">Vocal Synthesizer</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="bio-data">BIOMETRIC_DATA (Message)</label>
+                    <textarea id="bio-data" rows="5" placeholder="Detail any previous synthetic integrations or rejection syndromes..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary form-submit">TRANSMIT_DATA</button>
+                <div id="form-response" class="hidden">TRANSMISSION_SUCCESSFUL. AWAIT_EXTRACTION.</div>
+            </form>
+        </div>
+    </section>
+
+    <footer id="nexus-footer">
+        <p>&copy; 2026 SILICA NEXUS. ALL RIGHTS RESERVED. FLESH IS TEMPORARY. SILICON IS FOREVER.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
